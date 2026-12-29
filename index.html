@@ -446,10 +446,28 @@
             <a href="#open-source" class="toc-h1 toc-link" data-title="Open Source">Open Source</a>
               <ul class="toc-list-h2">
                   <li>
-                    <a href="#opencart" class="toc-h2 toc-link" data-title="Opencart">Opencart</a>
+                    <a href="#plugins-before-you-start" class="toc-h2 toc-link" data-title="Before You Start">Before You Start</a>
                   </li>
                   <li>
-                    <a href="#woocommerce" class="toc-h2 toc-link" data-title="Woocommerce">Woocommerce</a>
+                    <a href="#woocommerce" class="toc-h2 toc-link" data-title="WooCommerce">WooCommerce</a>
+                  </li>
+                  <li>
+                    <a href="#opencart-3" class="toc-h2 toc-link" data-title="OpenCart 3">OpenCart 3</a>
+                  </li>
+                  <li>
+                    <a href="#opencart-4" class="toc-h2 toc-link" data-title="OpenCart 4">OpenCart 4</a>
+                  </li>
+                  <li>
+                    <a href="#magento-2" class="toc-h2 toc-link" data-title="Magento 2">Magento 2</a>
+                  </li>
+                  <li>
+                    <a href="#prestashop" class="toc-h2 toc-link" data-title="PrestaShop">PrestaShop</a>
+                  </li>
+                  <li>
+                    <a href="#shopify" class="toc-h2 toc-link" data-title="Shopify">Shopify</a>
+                  </li>
+                  <li>
+                    <a href="#plugins-troubleshooting" class="toc-h2 toc-link" data-title="Troubleshooting">Troubleshooting</a>
                   </li>
               </ul>
           </li>
@@ -782,7 +800,7 @@ MERCHANT-ID + | + sha256(MERCHANT-ID + PAYLOADED_ENCODED_AS_JSON + MERCHANT-API-
 <table>
     <thead><tr><th>Environment</th><th>API host</th></tr></thead>
     <tbody>
-        <tr><td>DEV</td><td><code style="white-space: nowrap">https://api-dev.pay.odero.ro/</code></td></tr>
+        <tr><td>DEV</td><td><code style="white-space: nowrap">https://api-stg.pay.odero.ro/</code></td></tr>
         <tr><td>PROD</td><td><code style="white-space: nowrap">https://pay.odero.ro/</code></td></tr>
     </tbody>
 </table>
@@ -801,7 +819,7 @@ MERCHANT-ID + | + sha256(MERCHANT-ID + PAYLOADED_ENCODED_AS_JSON + MERCHANT-API-
 </p>
 
 <blockquote><p>Backend: create a session (Node example, runs on your server)</p></blockquote>
-<div class="highlight"><pre class="highlight javascript tab-javascript"><code><span class="kd">const</span><span class="w"> </span><span class="nx">BASE</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">&#39;https://api-dev.pay.odero.ro/&#39;</span><span class="p">;</span><span class="w">          </span><span class="c1">// PROD: https://pay.odero.ro/</span>
+<div class="highlight"><pre class="highlight javascript tab-javascript"><code><span class="kd">const</span><span class="w"> </span><span class="nx">BASE</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">&#39;https://api-stg.pay.odero.ro/&#39;</span><span class="p">;</span><span class="w">          </span><span class="c1">// PROD: https://pay.odero.ro/</span>
 <span class="kd">const</span><span class="w"> </span><span class="nx">merchantId</span><span class="w">       </span><span class="o">=</span><span class="w"> </span><span class="nx">process</span><span class="p">.</span><span class="nx">env</span><span class="p">.</span><span class="nx">ODERO_MERCHANT_ID</span><span class="p">;</span><span class="w">     </span><span class="c1">// server-side secret</span>
 <span class="kd">const</span><span class="w"> </span><span class="nx">merchantApiToken</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">process</span><span class="p">.</span><span class="nx">env</span><span class="p">.</span><span class="nx">ODERO_MERCHANT_TOKEN</span><span class="p">;</span><span class="w">  </span><span class="c1">// server-side secret</span>
 
@@ -3353,167 +3371,915 @@ The amount should be less than or equal to the total amount of payment.</p>
 </tr>
 </tbody></table>
 <h1 id='open-source'>Open Source</h1>
-<p>As Oderopay, we do support open source ecommerce and we created some extensions.</p>
-<h2 id='opencart'>Opencart</h2>
-<blockquote>
-<p>After uploading files to your server, run this command</p>
-</blockquote>
-<div class="highlight"><pre class="highlight shell"><code>composer require oderopay/odero-php
-</code></pre></div><h3 id='installation'>Installation</h3>
-<ul>
-<li>Download the latest version of extension  from <a href="https://github.com/oderopay/odero-opencart">Github</a>.</li>
-<li>Upload the all files in <code>upload</code> directory to your server.</li>
-<li>Login to your admin panel and go to Extensions</li>
-<li>List Payment extensions and install Oderopay from the list.</li>
-</ul>
-
-<p>After installation, run <code>composer require oderopay/odero-php</code> on your server where composer.json file is located.</p>
-
-<p>Your extension is ready for configuration</p>
-<h3 id='configuration'>Configuration</h3>
-<p>To access configuration list;</p>
+<p>As Oderopay, we support open source e-commerce and provide ready-made payment modules for the most popular platforms. Every module uses the same Odero credentials and the same webhook flow, so once you have set up one store, the others work the same way.</p>
+<h2 id='plugins-before-you-start'>Before You Start</h2>
+<p>Every module needs the following from your Odero Merchant Admin:</p>
 
 <ul>
-<li>Login to your admin panel and go to Extensions</li>
-<li>List Payment extensions and select Oderopay from the list.</li>
+<li><strong>Merchant ID</strong>: a UUID issued by Odero.</li>
+<li><strong>Merchant Token</strong>: a secret string. Treat it like a password.</li>
+<li><strong>Environment</strong>: Sandbox credentials for testing, Live credentials for production. They are different sets of values.</li>
 </ul>
 
 <table><thead>
 <tr>
-<th>Parameter</th>
-<th>Description</th>
+<th>Environment</th>
+<th>API host</th>
 </tr>
 </thead><tbody>
 <tr>
-<td>Api Type</td>
-<td>Live or Testing (sandbox).</td>
+<td>Sandbox</td>
+<td><code>https://api-stg.pay.odero.ro/</code></td>
 </tr>
 <tr>
-<td>Merchant ID</td>
-<td>You Odero MerchantID, you can access this from Odero Merchant Admin</td>
-</tr>
-<tr>
-<td>Token</td>
-<td>You Odero Token, you can access this from Odero Merchant Admin</td>
-</tr>
-<tr>
-<td>Payment Value</td>
-<td>This value will be replaced on checkout page, you can use translations</td>
-</tr>
-<tr>
-<td>Order Status</td>
-<td>The order status will be set after successful transaction</td>
-</tr>
-<tr>
-<td>Order Refund Status</td>
-<td>The order status will be set after refund</td>
-</tr>
-<tr>
-<td>Order Reverse Status</td>
-<td>The order status will be set after reverse</td>
-</tr>
-<tr>
-<td>Cancel Order Status</td>
-<td>The order status will be set after cancel, or going back from payment page.</td>
-</tr>
-<tr>
-<td>Extension Status</td>
-<td>Set if the extension is enabled or disabled.</td>
+<td>Live</td>
+<td><code>https://pay.odero.ro/</code></td>
 </tr>
 </tbody></table>
 
-<aside class="warning">
-If the extension is not enabled, payment options will not be activated on customer chekout page.
+<aside class="notice">
+Sandbox and Live credentials are issued separately. Use Sandbox until your end-to-end test passes (see <a href="#test-cards">Test Cards</a>), then switch to Live.
 </aside>
-<h3 id='webhooks'>Webhooks</h3>
-<p>After a successful installation, we generate url for webhooks. Copy the generated url from Opencart Oderopay extension page and paste to settings under Odero Merchant Admin</p>
-<h2 id='woocommerce'>Woocommerce</h2>
-<ul>
-<li>Download the latest version of extension (zip) from <a href="https://github.com/oderopay/odero-woocommerce/releases/latest">Github</a>.</li>
-<li>Go to Wordpress Admin &gt; Plugins &gt; Add New</li>
-<li>Click Upload Plugin on top</li>
-<li>Select the downloaded zip file and click Install Now button</li>
-</ul>
-<h3 id='configuration-2'>Configuration</h3>
-<p>For Woocommerce settings please go to <code>WooCommerce &gt; Settings &gt; Payments</code> and enable OderoPay</p>
+
+<p>Available modules:</p>
 
 <table><thead>
 <tr>
-<th>Parameter</th>
+<th>Platform</th>
+<th>Supported versions</th>
+<th>Module file</th>
+</tr>
+</thead><tbody>
+<tr>
+<td><a href="#woocommerce">WooCommerce</a></td>
+<td>WordPress 6.0+, WooCommerce 8.0+</td>
+<td>oderopay-woocommerce.zip</td>
+</tr>
+<tr>
+<td><a href="#opencart-3">OpenCart 3</a></td>
+<td>3.0.x</td>
+<td>oderopay-opencart3.ocmod.zip</td>
+</tr>
+<tr>
+<td><a href="#opencart-4">OpenCart 4</a></td>
+<td>4.0.x</td>
+<td>oderopay-opencart4.ocmod.zip</td>
+</tr>
+<tr>
+<td><a href="#magento-2">Magento 2</a></td>
+<td>2.4.6+ (Open Source, Adobe Commerce, Mage-OS)</td>
+<td>oderopay-magento2.zip</td>
+</tr>
+<tr>
+<td><a href="#prestashop">PrestaShop</a></td>
+<td>1.7.x, 8.x</td>
+<td>oderopay-prestashop.zip</td>
+</tr>
+<tr>
+<td><a href="#shopify">Shopify</a></td>
+<td>All plans (Basic, Shopify, Advanced, Plus)</td>
+<td>No file, installed from a link sent by Odero</td>
+</tr>
+</tbody></table>
+<h3 id='plugins-webhooks'>Webhooks</h3>
+<p>Odero sends <a href="#webhooks">webhook events</a> to your store to confirm payment outcomes (success, failure, refund, deposit). Without a working webhook, orders will not be marked as paid automatically when the customer completes payment.</p>
+
+<p>Each module shows its webhook URL on its settings page. Paste the full URL (your store&#39;s domain + the platform path) into the webhook field under Odero Merchant Admin. If you set a Webhook Secret in the module, it must match the one configured on the Odero side.</p>
+
+<aside class="warning">
+Your store must be reachable from the public internet over HTTPS. Webhooks from Odero will not work against <code>localhost</code> or firewalled staging URLs.
+</aside>
+<h2 id='woocommerce'>WooCommerce</h2>
+<blockquote>
+<p>Webhook URL path</p>
+</blockquote>
+<div class="highlight"><pre class="highlight shell"><code>/wc-api/oderopay_webhook
+</code></pre></div><h3 id='woocommerce-requirements'>Requirements</h3>
+<table><thead>
+<tr>
+<th>Requirement</th>
+<th>Value</th>
+</tr>
+</thead><tbody>
+<tr>
+<td>WordPress</td>
+<td>6.0 or later</td>
+</tr>
+<tr>
+<td>WooCommerce</td>
+<td>8.0 or later</td>
+</tr>
+<tr>
+<td>PHP</td>
+<td>7.4 or later (8.x recommended)</td>
+</tr>
+<tr>
+<td>SSL</td>
+<td>Required for live mode</td>
+</tr>
+</tbody></table>
+<h3 id='woocommerce-installation'>Installation</h3>
+<ol>
+<li>Sign in to your WordPress admin (<code>/wp-admin</code>) and make sure WooCommerce is installed and active.</li>
+<li>Go to <strong>Plugins &gt; Add New &gt; Upload Plugin</strong>, choose <code>oderopay-woocommerce.zip</code> and click <strong>Install Now</strong>.</li>
+<li>Click <strong>Activate Plugin</strong>. OderoPay now appears under <strong>WooCommerce &gt; Settings &gt; Payments</strong>.</li>
+<li>Find <strong>OderoPay</strong> in the list and click <strong>Manage</strong> (or <strong>Set up</strong> the first time).</li>
+<li>Fill in at least <strong>Profile 1</strong>: pick the environment (Sandbox or Live) and paste your Merchant ID and Merchant Token.</li>
+<li>Copy the webhook URL shown next to the <strong>Webhook Secret</strong> field and paste it under Odero Merchant Admin.</li>
+<li>Tick <strong>Enable OderoPay</strong> and click <strong>Save changes</strong>. Run a test order in Sandbox before going live.</li>
+</ol>
+<h3 id='woocommerce-configuration'>Configuration</h3>
+<p>Settings live at <code>WooCommerce &gt; Settings &gt; Payments &gt; OderoPay</code>. The key column is the internal storage key, useful when reading database settings or debugging.</p>
+
+<table><thead>
+<tr>
+<th>Setting</th>
+<th>Key</th>
 <th>Description</th>
 </tr>
 </thead><tbody>
 <tr>
 <td>Enable/Disable</td>
-<td>If yes, customers will see the option for Oderopay on checkout page.</td>
+<td><code>enabled</code></td>
+<td>Enables OderoPay as a checkout option.</td>
 </tr>
 <tr>
 <td>Title</td>
-<td>This is the title for customers to see on checkout page.</td>
+<td><code>title</code></td>
+<td>Method name shown to customers at checkout. Default: <code>OderoPay</code>.</td>
 </tr>
 <tr>
 <td>Description</td>
-<td>This is the title for customers to see on checkout page.</td>
+<td><code>description</code></td>
+<td>Short text shown under the method name at checkout.</td>
 </tr>
 <tr>
-<td>Merchant ID</td>
-<td>You Odero MerchantID, you can access this from Odero Merchant Admin</td>
+<td>Active Profile</td>
+<td><code>merchant_default</code></td>
+<td>Which of the three profiles (1, 2 or 3) is used for new payments and refunds. Lets you switch between Sandbox and Live without re-entering credentials.</td>
 </tr>
 <tr>
-<td>Merchant Token</td>
-<td>You Odero Token, you can access this from Odero Merchant Admin</td>
+<td>Profile 1 / 2 / 3 Label</td>
+<td><code>merchant_N_label</code></td>
+<td>Admin-only name (e.g. &quot;Main store&quot;, &quot;Test&quot;).</td>
 </tr>
 <tr>
-<td>Sandbox Mode</td>
-<td>For development purpose to use Odero staging environment</td>
+<td>Profile 1 / 2 / 3 Environment</td>
+<td><code>merchant_N_env</code></td>
+<td>Sandbox for testing, Live for real payments.</td>
 </tr>
 <tr>
-<td>Merchant ID</td>
-<td>You Odero MerchantID, you can access this from Odero Merchant Admin (STG)</td>
+<td>Profile 1 / 2 / 3 Merchant ID</td>
+<td><code>merchant_N_id</code></td>
+<td>Your Odero Merchant ID (UUID).</td>
 </tr>
 <tr>
-<td>Merchant Token</td>
-<td>You Odero Token, you can access this from Odero Merchant Admin (STG)</td>
+<td>Profile 1 / 2 / 3 Merchant Token</td>
+<td><code>merchant_N_token</code></td>
+<td>Your Odero Merchant Token. Stored encrypted.</td>
+</tr>
+<tr>
+<td>Pending Payment Status</td>
+<td><code>status_pending</code></td>
+<td>Order status while Odero is processing. Default: <code>Pending payment</code>.</td>
+</tr>
+<tr>
+<td>Success Payment Status</td>
+<td><code>status_success</code></td>
+<td>Order status after a successful payment. Default: <code>Processing</code>.</td>
+</tr>
+<tr>
+<td>Failed Payment Status</td>
+<td><code>status_failed</code></td>
+<td>Order status after a failed or declined payment. Default: <code>Failed</code>.</td>
+</tr>
+<tr>
+<td>Refunded Payment Status</td>
+<td><code>status_refunded</code></td>
+<td>Order status when a refund completes. Default: <code>Refunded</code>.</td>
+</tr>
+<tr>
+<td>Save Cards</td>
+<td><code>save_cards</code></td>
+<td>Lets customers save cards (via Odero token) for one-click reuse.</td>
+</tr>
+<tr>
+<td>Submerchant Ext ID</td>
+<td><code>submerchant_ext_id</code></td>
+<td>Leave blank for normal accounts. Only set it if Odero has provisioned a downstream submerchant for marketplace mode.</td>
+</tr>
+<tr>
+<td>Submerchant Name</td>
+<td><code>submerchant_name</code></td>
+<td>Display name on the Odero side. Only used when Submerchant Ext ID is set.</td>
+</tr>
+<tr>
+<td>Webhook Secret</td>
+<td><code>webhook_secret</code></td>
+<td>Shared secret used to validate incoming webhooks. The webhook URL to register is shown next to this field.</td>
+</tr>
+<tr>
+<td>Debug Mode</td>
+<td><code>debug_mode</code></td>
+<td>Logs every API request and response to <code>WooCommerce &gt; Status &gt; Logs</code>. Turn it off in production.</td>
+</tr>
+</tbody></table>
+<h2 id='opencart-3'>OpenCart 3</h2>
+<blockquote>
+<p>Webhook URL path</p>
+</blockquote>
+<div class="highlight"><pre class="highlight shell"><code>/index.php?route=extension/payment/oderopay/webhook
+</code></pre></div><h3 id='opencart-3-requirements'>Requirements</h3>
+<table><thead>
+<tr>
+<th>Requirement</th>
+<th>Value</th>
+</tr>
+</thead><tbody>
+<tr>
+<td>OpenCart</td>
+<td>3.0.x (any patch level)</td>
+</tr>
+<tr>
+<td>PHP</td>
+<td>7.2 or later</td>
+</tr>
+<tr>
+<td>Database</td>
+<td>MySQL 5.7+ / MariaDB 10.3+</td>
+</tr>
+<tr>
+<td>SSL</td>
+<td>Required for live mode</td>
+</tr>
+</tbody></table>
+<h3 id='opencart-3-installation'>Installation</h3>
+<ol>
+<li>Sign in to your OpenCart admin.</li>
+<li>Go to <strong>Extensions &gt; Installer</strong>, click <strong>Upload</strong>, choose <code>oderopay-opencart3.ocmod.zip</code> and wait for the success message.</li>
+<li>Open <strong>Extensions &gt; Modifications</strong> and click <strong>Refresh</strong> (top right) to apply the module&#39;s file modifications.</li>
+<li>Go to <strong>Extensions &gt; Extensions</strong>, choose <strong>Payments</strong> from the filter, find <strong>OderoPay</strong> and click the green <strong>+</strong> (install) icon.</li>
+<li>Click the blue pencil (<strong>Edit</strong>) icon next to OderoPay.</li>
+<li>Set <strong>Status</strong> to Enabled, choose your <strong>Environment</strong> and paste your Merchant ID and Merchant Token.</li>
+<li>Copy the webhook URL shown on the settings page and paste it under Odero Merchant Admin.</li>
+<li>Click <strong>Save</strong>. Run a test order in Sandbox before going live.</li>
+</ol>
+<h3 id='opencart-3-configuration'>Configuration</h3>
+<p>Settings live at <code>Extensions &gt; Extensions &gt; Payments &gt; OderoPay &gt; Edit</code>.</p>
+
+<table><thead>
+<tr>
+<th>Setting</th>
+<th>Key</th>
+<th>Description</th>
+</tr>
+</thead><tbody>
+<tr>
+<td>Status</td>
+<td><code>status</code></td>
+<td>Enables or disables OderoPay at checkout.</td>
+</tr>
+<tr>
+<td>Title</td>
+<td><code>title</code></td>
+<td>Name shown to customers at checkout. Default: <code>OderoPay</code>.</td>
+</tr>
+<tr>
+<td>Sort Order</td>
+<td><code>sort_order</code></td>
+<td>Position of OderoPay relative to other payment methods.</td>
+</tr>
+<tr>
+<td>Geo Zone</td>
+<td><code>geo_zone</code></td>
+<td>Restrict availability to a zone, or leave as All Zones.</td>
+</tr>
+<tr>
+<td>Environment</td>
+<td><code>environment</code></td>
+<td>Sandbox while testing, Live for production.</td>
+</tr>
+<tr>
+<td>Live Merchant ID / Token</td>
+<td><code>live_merchant_id</code>, <code>live_merchant_token</code></td>
+<td>Your production Odero credentials.</td>
+</tr>
+<tr>
+<td>Sandbox Merchant ID / Token</td>
+<td><code>sandbox_merchant_id</code>, <code>sandbox_merchant_token</code></td>
+<td>Your Sandbox Odero credentials.</td>
 </tr>
 <tr>
 <td>Order Status</td>
-<td>You should set order statuses during the payment for your custom checkout flow</td>
+<td><code>order_status</code></td>
+<td>Status after a successful payment. Default: <code>Processing</code>.</td>
 </tr>
 <tr>
-<td>Status On Process</td>
-<td>This status is set when customer is redirected to Odero Payment Page (default <code>on-hold</code>)</td>
+<td>Pending Status</td>
+<td><code>pending_status</code></td>
+<td>Status while waiting for Odero confirmation.</td>
 </tr>
 <tr>
-<td>On Payment Failed</td>
-<td>This status is set when payment is failed (default <code>failed</code>)</td>
+<td>Failed Status</td>
+<td><code>failed_status</code></td>
+<td>Status after a failed or declined payment.</td>
 </tr>
 <tr>
-<td>On Payment Success</td>
-<td>This status is set when payment is success. (default <code>processing</code>)</td>
+<td>Refunded Status</td>
+<td><code>refunded_status</code></td>
+<td>Status when a refund completes.</td>
 </tr>
 <tr>
-<td>Secret Key</td>
-<td>A random pasphrase to secure webhook endpoint for IPN</td>
+<td>Save Cards</td>
+<td><code>save_cards</code></td>
+<td>Lets customers save cards (via Odero token) for future use.</td>
 </tr>
 <tr>
-<td>Enable Logging</td>
-<td>Enable loging for debugging, you can access to logs on <code>WooCommerce &gt; Status &gt; Logs</code></td>
+<td>Marketplace Mode</td>
+<td><code>marketplace_mode</code></td>
+<td>Advanced. Only enable it if Odero has provisioned a marketplace setup for you.</td>
+</tr>
+<tr>
+<td>Webhook Secret</td>
+<td><code>webhook_secret</code></td>
+<td>Optional shared secret used to validate incoming webhooks.</td>
+</tr>
+<tr>
+<td>Debug Mode</td>
+<td><code>debug_mode</code></td>
+<td>Logs API requests and responses to the OpenCart admin log.</td>
+</tr>
+</tbody></table>
+<h2 id='opencart-4'>OpenCart 4</h2>
+<blockquote>
+<p>Webhook URL path</p>
+</blockquote>
+<div class="highlight"><pre class="highlight shell"><code>/index.php?route=extension/oderopay/payment/oderopay.webhook
+</code></pre></div><h3 id='opencart-4-requirements'>Requirements</h3>
+<table><thead>
+<tr>
+<th>Requirement</th>
+<th>Value</th>
+</tr>
+</thead><tbody>
+<tr>
+<td>OpenCart</td>
+<td>4.0.x (any patch level)</td>
+</tr>
+<tr>
+<td>PHP</td>
+<td>8.0 or later</td>
+</tr>
+<tr>
+<td>Database</td>
+<td>MySQL 5.7+ / MariaDB 10.3+</td>
+</tr>
+<tr>
+<td>SSL</td>
+<td>Required for live mode</td>
+</tr>
+</tbody></table>
+<h3 id='opencart-4-installation'>Installation</h3>
+<ol>
+<li>Sign in to your OpenCart 4 admin.</li>
+<li>Open <strong>Extensions &gt; Installer</strong>, click <strong>Upload</strong> and choose <code>oderopay-opencart4.ocmod.zip</code>. OpenCart installs and registers the extension.</li>
+<li>Open <strong>Extensions &gt; Extensions</strong>, choose <strong>Payments</strong>, find <strong>OderoPay Payment Gateway</strong> and click the green <strong>+</strong> (install) icon.</li>
+<li>Click the blue pencil (<strong>Edit</strong>) icon next to OderoPay.</li>
+<li>On the <strong>General</strong> and <strong>API Credentials</strong> tabs, set Status to Enabled, choose your Environment and paste your Merchant ID and Merchant Token.</li>
+<li>Copy the webhook URL shown on the settings page and paste it under Odero Merchant Admin.</li>
+<li>Click <strong>Save</strong>. Run a test order in Sandbox before going live.</li>
+</ol>
+<h3 id='opencart-4-configuration'>Configuration</h3>
+<p>Settings live at <code>Extensions &gt; Extensions &gt; Payments &gt; OderoPay &gt; Edit</code>.</p>
+
+<table><thead>
+<tr>
+<th>Setting</th>
+<th>Key</th>
+<th>Description</th>
+</tr>
+</thead><tbody>
+<tr>
+<td>Status</td>
+<td><code>status</code></td>
+<td>Enables or disables OderoPay at checkout.</td>
+</tr>
+<tr>
+<td>Payment Method Title</td>
+<td><code>title</code></td>
+<td>Name shown to customers at checkout.</td>
+</tr>
+<tr>
+<td>Sort Order</td>
+<td><code>sort_order</code></td>
+<td>Position of OderoPay relative to other payment methods.</td>
+</tr>
+<tr>
+<td>Geo Zone</td>
+<td><code>geo_zone</code></td>
+<td>Restrict availability to a zone. Default: All Zones.</td>
+</tr>
+<tr>
+<td>Environment</td>
+<td><code>environment</code></td>
+<td>Sandbox while testing, Live for production.</td>
+</tr>
+<tr>
+<td>Live Merchant ID / Token</td>
+<td><code>live_merchant_id</code>, <code>live_merchant_token</code></td>
+<td>Your production Odero credentials.</td>
+</tr>
+<tr>
+<td>Sandbox Merchant ID / Token</td>
+<td><code>sandbox_merchant_id</code>, <code>sandbox_merchant_token</code></td>
+<td>Your Sandbox Odero credentials.</td>
+</tr>
+<tr>
+<td>Submerchant ID</td>
+<td><code>submerchant_id</code></td>
+<td>Optional. Only set it if you have a real downstream submerchant (marketplace setups).</td>
+</tr>
+<tr>
+<td>Submerchant Name</td>
+<td><code>submerchant_name</code></td>
+<td>Display name sent with the submerchant ID.</td>
+</tr>
+<tr>
+<td>Successful Payment Status</td>
+<td><code>order_status</code></td>
+<td>Status after a successful payment. Default: <code>Processing</code>.</td>
+</tr>
+<tr>
+<td>Pending Payment Status</td>
+<td><code>pending_status</code></td>
+<td>Status while waiting for Odero confirmation.</td>
+</tr>
+<tr>
+<td>Failed Payment Status</td>
+<td><code>failed_status</code></td>
+<td>Status after a failed or declined payment.</td>
+</tr>
+<tr>
+<td>Refunded Status</td>
+<td><code>refunded_status</code></td>
+<td>Status when a refund completes.</td>
+</tr>
+<tr>
+<td>Allow Save Cards</td>
+<td><code>save_cards</code></td>
+<td>Lets customers save cards (via Odero token) for one-click payments.</td>
+</tr>
+<tr>
+<td>Webhook Secret</td>
+<td><code>webhook_secret</code></td>
+<td>Optional shared secret used to validate incoming webhooks.</td>
+</tr>
+<tr>
+<td>Debug Mode</td>
+<td><code>debug_mode</code></td>
+<td>Logs API requests and responses to the OpenCart admin log.</td>
+</tr>
+</tbody></table>
+<h2 id='magento-2'>Magento 2</h2>
+<blockquote>
+<p>Enable the module and rebuild (run from the Magento root)</p>
+</blockquote>
+<div class="highlight"><pre class="highlight shell"><code>bin/magento module:enable OderoPay_Payment
+bin/magento setup:upgrade
+
+<span class="c"># production mode only</span>
+bin/magento setup:di:compile
+bin/magento setup:static-content:deploy <span class="nt">-f</span>
+
+bin/magento cache:flush
+
+<span class="c"># replace www-data with your PHP-FPM / nginx user</span>
+chown <span class="nt">-R</span> www-data:www-data var generated pub/static pub/media app/etc
+</code></pre></div>
+<blockquote>
+<p>Webhook URL path</p>
+</blockquote>
+<div class="highlight"><pre class="highlight shell"><code>/oderopay/webhook
+</code></pre></div><h3 id='magento-2-requirements'>Requirements</h3>
+<table><thead>
+<tr>
+<th>Requirement</th>
+<th>Value</th>
+</tr>
+</thead><tbody>
+<tr>
+<td>Magento</td>
+<td>Magento Open Source / Adobe Commerce 2.4.6 or later (or Mage-OS equivalent)</td>
+</tr>
+<tr>
+<td>PHP</td>
+<td>8.1 or later</td>
+</tr>
+<tr>
+<td>Database</td>
+<td>MariaDB 10.11+ / MySQL 8.0+</td>
+</tr>
+<tr>
+<td>Search engine</td>
+<td>OpenSearch 2.x (or Elasticsearch 7.x)</td>
+</tr>
+<tr>
+<td>Composer</td>
+<td>2.x</td>
+</tr>
+<tr>
+<td>Server access</td>
+<td>SSH / CLI access required</td>
+</tr>
+</tbody></table>
+<h3 id='magento-2-installation'>Installation</h3>
+<aside class="notice">
+Magento 2 has no admin uploader for code modules. You need SSH (or your hosting provider&#39;s equivalent) access to run the <code>bin/magento</code> commands. If you don&#39;t have shell access, ask your host or developer to follow these steps.
+</aside>
+
+<ol>
+<li>Connect to your Magento server over SSH and go to the Magento root directory.</li>
+<li>Upload the contents of the <code>oderopay-magento2.zip</code> archive so that the module ends up under <code>app/code/OderoPay/Payment/</code>. The path must contain <code>etc/module.xml</code> after the upload.</li>
+<li>Run the commands on the right: enable the module, run <code>setup:upgrade</code>, compile DI and deploy static content (production mode only), flush the cache and fix file permissions.</li>
+<li>In the Magento admin, go to <strong>Stores &gt; Configuration &gt; Sales &gt; Payment Methods</strong> and expand <strong>OderoPay</strong>.</li>
+<li>Under <strong>Merchant Profiles &gt; Profile 1</strong>, pick the environment and paste your Merchant ID and Merchant Token. Set <strong>Enabled</strong> to Yes and click <strong>Save Config</strong>.</li>
+<li>Go to <strong>System &gt; Cache Management</strong> and click <strong>Flush Magento Cache</strong>.</li>
+<li>Copy the webhook URL shown under <strong>OderoPay &gt; Information</strong> and paste it under Odero Merchant Admin. Use the <strong>Test Connection</strong> button there to check your credentials.</li>
+</ol>
+<h3 id='magento-2-configuration'>Configuration</h3>
+<p>Settings live at <code>Stores &gt; Configuration &gt; Sales &gt; Payment Methods &gt; OderoPay</code>.</p>
+
+<table><thead>
+<tr>
+<th>Setting</th>
+<th>Key</th>
+<th>Description</th>
+</tr>
+</thead><tbody>
+<tr>
+<td>Enabled</td>
+<td><code>active</code></td>
+<td>Enables or disables OderoPay at checkout.</td>
+</tr>
+<tr>
+<td>Title</td>
+<td><code>title</code></td>
+<td>Name shown to customers at checkout. Default: <code>OderoPay</code>.</td>
+</tr>
+<tr>
+<td>Active Profile</td>
+<td><code>merchant_profiles/active_profile</code></td>
+<td>Which profile (1, 2 or 3) is used for new payments and refunds. Lets you switch between Sandbox and Live without re-entering credentials.</td>
+</tr>
+<tr>
+<td>Profile N Label</td>
+<td><code>merchant_profiles/mN_label</code></td>
+<td>Admin-only name (e.g. &quot;Main store&quot;, &quot;Test&quot;).</td>
+</tr>
+<tr>
+<td>Profile N Environment</td>
+<td><code>merchant_profiles/mN_env</code></td>
+<td>Sandbox for testing, Live for real payments.</td>
+</tr>
+<tr>
+<td>Profile N Merchant ID</td>
+<td><code>merchant_profiles/mN_id</code></td>
+<td>Your Odero Merchant ID (UUID). Stored encrypted.</td>
+</tr>
+<tr>
+<td>Profile N Merchant Token</td>
+<td><code>merchant_profiles/mN_token</code></td>
+<td>Your Odero Merchant Token. Stored encrypted.</td>
+</tr>
+<tr>
+<td>Submerchant Ext ID</td>
+<td><code>merchant_profiles/submerchant_ext_id</code></td>
+<td>Leave blank for normal accounts. Only set it if Odero has provisioned a downstream submerchant for marketplace mode.</td>
+</tr>
+<tr>
+<td>Submerchant Name</td>
+<td><code>merchant_profiles/submerchant_name</code></td>
+<td>Display name on the Odero side. Only used when Submerchant Ext ID is set.</td>
+</tr>
+<tr>
+<td>New Order Status</td>
+<td><code>order_settings/order_status</code></td>
+<td>Order status after a successful payment. Default: <code>Processing</code>.</td>
+</tr>
+<tr>
+<td>Payment Action</td>
+<td><code>order_settings/payment_action</code></td>
+<td><code>Authorize and Capture</code> charges immediately. <code>Authorize Only</code> reserves the funds for a manual capture later.</td>
+</tr>
+<tr>
+<td>Enable Card Saving</td>
+<td><code>features/save_cards</code></td>
+<td>Lets customers save cards (via Odero token) for one-click reuse.</td>
+</tr>
+<tr>
+<td>Marketplace Mode</td>
+<td><code>features/marketplace_mode</code></td>
+<td>Advanced. Only enable it if Odero has provisioned a marketplace / multi-vendor setup for your account.</td>
+</tr>
+<tr>
+<td>Webhook Secret Key</td>
+<td><code>advanced/webhook_secret</code></td>
+<td>Shared secret used to validate incoming webhooks. Must match the value configured on the Odero side.</td>
+</tr>
+<tr>
+<td>Debug Mode</td>
+<td><code>advanced/debug</code></td>
+<td>Logs every API request and response to <code>var/log/system.log</code>. Turn it off in production.</td>
+</tr>
+<tr>
+<td>Payment from Applicable Countries</td>
+<td><code>advanced/allowspecific</code></td>
+<td><code>All Allowed Countries</code> or <code>Specific Countries</code>.</td>
+</tr>
+<tr>
+<td>Payment from Specific Countries</td>
+<td><code>advanced/specificcountry</code></td>
+<td>Allowed countries when restricting.</td>
+</tr>
+<tr>
+<td>Sort Order</td>
+<td><code>advanced/sort_order</code></td>
+<td>Position of OderoPay relative to other payment methods (lower is higher up).</td>
+</tr>
+<tr>
+<td>Webhook URL</td>
+<td><code>information/webhook_url</code></td>
+<td>Read-only. The URL to register under Odero Merchant Admin.</td>
+</tr>
+<tr>
+<td>Test Connection</td>
+<td><code>information/test_connection</code></td>
+<td>Sends a test request to the Odero API with the active profile&#39;s credentials.</td>
+</tr>
+</tbody></table>
+<h2 id='prestashop'>PrestaShop</h2>
+<blockquote>
+<p>Webhook URL path (module front controller <code>oderopay/webhook</code>)</p>
+</blockquote>
+<div class="highlight"><pre class="highlight shell"><code><span class="c"># friendly URLs enabled</span>
+/module/oderopay/webhook
+
+<span class="c"># friendly URLs disabled</span>
+/index.php?fc=module&amp;module=oderopay&amp;controller=webhook
+</code></pre></div><h3 id='prestashop-requirements'>Requirements</h3>
+<table><thead>
+<tr>
+<th>Requirement</th>
+<th>Value</th>
+</tr>
+</thead><tbody>
+<tr>
+<td>PrestaShop</td>
+<td>1.7.x or 8.x</td>
+</tr>
+<tr>
+<td>PHP</td>
+<td>7.4 or later</td>
+</tr>
+<tr>
+<td>Database</td>
+<td>MySQL 5.7+ / MariaDB 10.3+</td>
+</tr>
+<tr>
+<td>SSL</td>
+<td>Required for live mode</td>
+</tr>
+</tbody></table>
+<h3 id='prestashop-installation'>Installation</h3>
+<ol>
+<li>Sign in to your PrestaShop back office.</li>
+<li>Go to <strong>Modules &gt; Module Manager</strong>.</li>
+<li>Click <strong>Upload a module</strong> (top right) and choose <code>oderopay-prestashop.zip</code>. PrestaShop installs it automatically.</li>
+<li>Click <strong>Configure</strong> on the OderoPay card (you can find it again later under Module Manager).</li>
+<li>Fill in <strong>Profile 1</strong> with your environment, Merchant ID and Merchant Token. Turn <strong>Enable OderoPay</strong> on and click <strong>Save</strong>.</li>
+<li>Copy the webhook URL shown on the configuration page and paste it under Odero Merchant Admin.</li>
+<li>Run a test order with a Sandbox card before going live.</li>
+</ol>
+<h3 id='prestashop-configuration'>Configuration</h3>
+<p>Settings live at <code>Modules &gt; Module Manager &gt; OderoPay &gt; Configure</code>.</p>
+
+<table><thead>
+<tr>
+<th>Setting</th>
+<th>Key</th>
+<th>Description</th>
+</tr>
+</thead><tbody>
+<tr>
+<td>Enable OderoPay</td>
+<td><code>ODEROPAY_ENABLED</code></td>
+<td>Enables OderoPay as a checkout option.</td>
+</tr>
+<tr>
+<td>Title</td>
+<td><code>ODEROPAY_TITLE</code></td>
+<td>Name shown to customers at checkout.</td>
+</tr>
+<tr>
+<td>Active Profile</td>
+<td><code>ODEROPAY_ACTIVE_PROFILE</code></td>
+<td>Which profile (1, 2 or 3) is used for new payments and refunds.</td>
+</tr>
+<tr>
+<td>Profile N Label</td>
+<td><code>ODEROPAY_MN_LABEL</code></td>
+<td>Admin-only name (e.g. &quot;Main store&quot;).</td>
+</tr>
+<tr>
+<td>Profile N Env</td>
+<td><code>ODEROPAY_MN_ENV</code></td>
+<td>Sandbox or Live for this profile.</td>
+</tr>
+<tr>
+<td>Profile N Merchant ID</td>
+<td><code>ODEROPAY_MN_ID</code></td>
+<td>Your Odero Merchant ID (UUID).</td>
+</tr>
+<tr>
+<td>Profile N Token</td>
+<td><code>ODEROPAY_MN_TOKEN</code></td>
+<td>Your Odero Merchant Token. Stored encrypted.</td>
+</tr>
+<tr>
+<td>Submerchant Ext ID</td>
+<td><code>ODEROPAY_SUBMERCHANT_EXT_ID</code></td>
+<td>Optional. Leave blank for normal accounts. Only set it if Odero has provisioned a submerchant for you.</td>
+</tr>
+<tr>
+<td>Submerchant Name</td>
+<td><code>ODEROPAY_SUBMERCHANT_NAME</code></td>
+<td>Display name sent to Odero with the submerchant ID.</td>
+</tr>
+<tr>
+<td>Save Cards</td>
+<td><code>ODEROPAY_SAVE_CARDS</code></td>
+<td>Lets customers save cards (via Odero token) for one-click payments.</td>
+</tr>
+<tr>
+<td>Webhook Secret</td>
+<td><code>ODEROPAY_WEBHOOK_SECRET</code></td>
+<td>Shared secret used to validate webhooks. The webhook URL is shown next to this field.</td>
+</tr>
+<tr>
+<td>Debug Mode</td>
+<td><code>ODEROPAY_DEBUG_MODE</code></td>
+<td>Logs API requests and responses to <code>Advanced Parameters &gt; Logs</code>.</td>
+</tr>
+</tbody></table>
+<h2 id='shopify'>Shopify</h2>
+<blockquote>
+<p>Install link format (sent to you by Odero)</p>
+</blockquote>
+<div class="highlight"><pre class="highlight shell"><code>https://admin.shopify.com/store/&lt;your-store&gt;/oauth/install_custom_app?...
+</code></pre></div>
+<blockquote>
+<p>Manual payment method values</p>
+</blockquote>
+<div class="highlight"><pre class="highlight shell"><code>Custom payment method name:  OderoPay
+Additional details:          Pay with card via OderoPay
+Payment instructions:        (leave blank)
+</code></pre></div><h3 id='shopify-requirements'>Requirements</h3>
+<table><thead>
+<tr>
+<th>Requirement</th>
+<th>Value</th>
+</tr>
+</thead><tbody>
+<tr>
+<td>Shopify plan</td>
+<td>Any (Basic, Shopify, Advanced or Plus)</td>
+</tr>
+<tr>
+<td>Store currency</td>
+<td>Romanian Lei (RON) recommended</td>
+</tr>
+<tr>
+<td>Install method</td>
+<td>Custom Distribution link provided by Odero</td>
+</tr>
+</tbody></table>
+<h3 id='shopify-installation'>Installation</h3>
+<aside class="notice">
+There is no archive to upload for Shopify. The app installs from a one-time link that Odero sends you for your store. After that it lives in your Shopify Admin under <strong>Apps &gt; OderoPay</strong>, and you configure it inside the embedded app.
+</aside>
+
+<ol>
+<li>Open the install link in a browser where you are logged in as the store owner (or a staff account allowed to install apps).</li>
+<li>Review the permissions (orders, products, customer details, used only to build the payment sent to Odero) and click <strong>Install</strong>. Shopify opens the app&#39;s settings page.</li>
+<li>Choose the <strong>Environment</strong>, enter the Merchant ID and Merchant Token for that environment and click <strong>Save</strong>.</li>
+<li>Go to <strong>Settings &gt; Payments &gt; Manual payment methods &gt; Add manual payment method &gt; Create custom payment method</strong>, fill it in with the values on the right and click <strong>Activate</strong>.</li>
+<li>Go to <strong>Online Store &gt; Themes</strong> and click <strong>Customize</strong> on your active theme. Switch to <strong>Checkout and customer accounts &gt; Thank you</strong>, click <strong>Add block</strong> in the Main section and pick <strong>OderoPay Thank You Redirect</strong>. Drag it near the top and click <strong>Save</strong>.</li>
+<li>Test end-to-end in Sandbox: place an order with <strong>OderoPay</strong> as the payment method, click <strong>Continue to OderoPay payment</strong> on the thank-you page and pay with a <a href="#test-cards">test card</a>. The order should be marked as Paid in your Shopify admin within seconds.</li>
+<li>When the Sandbox flow works, go back to <strong>Apps &gt; OderoPay</strong>, switch <strong>Environment</strong> to Live, enter your live credentials and save. Real cards are charged from this point on.</li>
+</ol>
+<h3 id='shopify-configuration'>Configuration</h3>
+<p>Settings live at <code>Shopify Admin &gt; Apps &gt; OderoPay</code>. The webhook URL is registered automatically by the app, so there is nothing to copy for it.</p>
+
+<table><thead>
+<tr>
+<th>Setting</th>
+<th>Key</th>
+<th>Description</th>
+</tr>
+</thead><tbody>
+<tr>
+<td>Environment</td>
+<td><code>environment</code></td>
+<td>Sandbox while testing, Live for real payments. Switching keeps the other set of credentials.</td>
+</tr>
+<tr>
+<td>Sandbox Merchant ID</td>
+<td><code>sandboxMerchantId</code></td>
+<td>Your Sandbox Odero Merchant ID. Only used when Environment is Sandbox.</td>
+</tr>
+<tr>
+<td>Sandbox Merchant Token</td>
+<td><code>sandboxMerchantToken</code></td>
+<td>Your Sandbox Odero Merchant Token. Stored encrypted.</td>
+</tr>
+<tr>
+<td>Live Merchant ID</td>
+<td><code>merchantId</code></td>
+<td>Your production Odero Merchant ID.</td>
+</tr>
+<tr>
+<td>Live Merchant Token</td>
+<td><code>merchantToken</code></td>
+<td>Your production Odero Merchant Token. Stored encrypted.</td>
+</tr>
+<tr>
+<td>Save Cards</td>
+<td><code>saveCards</code></td>
+<td>Lets customers save cards (via Odero token) for one-click reuse.</td>
+</tr>
+<tr>
+<td>Marketplace Mode</td>
+<td><code>marketplaceMode</code></td>
+<td>Advanced. Only enable it if Odero has provisioned a marketplace / multi-vendor setup for your account.</td>
+</tr>
+<tr>
+<td>Webhook Secret</td>
+<td><code>webhookSecret</code></td>
+<td>Shared secret used to validate webhooks coming from Odero.</td>
+</tr>
+<tr>
+<td>Debug Mode</td>
+<td><code>debugMode</code></td>
+<td>Logs each request to Odero and its response. Turn it off in production.</td>
+</tr>
+</tbody></table>
+<h2 id='plugins-troubleshooting'>Troubleshooting</h2>
+<p>These apply to every module above.</p>
+
+<table><thead>
+<tr>
+<th>Problem</th>
+<th>Solution</th>
+</tr>
+</thead><tbody>
+<tr>
+<td>&quot;Invalid merchant&quot; or 401/403 errors</td>
+<td>Check that the Merchant ID and Token match the selected environment. Sandbox credentials do not work in Live mode and vice versa.</td>
+</tr>
+<tr>
+<td>Orders stay in &quot;Pending payment&quot; after a successful charge</td>
+<td>The webhook is not reaching your store. Check that the webhook URL under Odero Merchant Admin matches the one shown in the module settings, the site is served over HTTPS, and no firewall is blocking Odero&#39;s IP ranges.</td>
+</tr>
+<tr>
+<td>Payment redirects back to the cart with &quot;submerchant&quot; or &quot;amount&quot; errors</td>
+<td>The Submerchant ID has usually been set when it shouldn&#39;t be. Leave the submerchant fields empty unless Odero has provisioned a downstream submerchant for your account.</td>
+</tr>
+<tr>
+<td>Need detailed logs</td>
+<td>Turn on <strong>Debug Mode</strong> in the module settings, reproduce the issue and check your platform&#39;s log viewer for OderoPay entries. Turn Debug Mode off again afterwards.</td>
 </tr>
 </tbody></table>
 <h1 id='test-cards'>Test Cards</h1>
+<p>Use these cards on the staging environment (<code>https://api-stg.pay.odero.ro/</code>).</p>
 <table><thead>
 <tr>
 <th>Card Number</th>
 <th>Date</th>
 <th>CVV</th>
-<th>Description</th>
+<th>Brand</th>
 </tr>
 </thead><tbody>
 <tr>
-<td>5299121035338204</td>
-<td>05/26</td>
-<td>063</td>
-<td>SUCCESS</td>
+<td>4140497087249067</td>
+<td>09/29</td>
+<td>517</td>
+<td>Visa</td>
+</tr>
+<tr>
+<td>5299121039757623</td>
+<td>09/29</td>
+<td>714</td>
+<td>Mastercard</td>
 </tr>
 </tbody></table>
 
